@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bajo el mismo cielo">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Bajo el mismo cielo — Virgo</title>
+<style>
+:root{
+  --bg:#050914; --bg2:#0b1222; --ink:#eef3ff; --muted:#a9b5ca;
+  --gold:#d8c28a; --line:rgba(205,220,255,.32);
+  --panel2:rgba(12,20,38,.94); --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  padding-top:env(safe-area-inset-top);
+  padding-right:env(safe-area-inset-right);
+  padding-bottom:env(safe-area-inset-bottom);
+  padding-left:env(safe-area-inset-left); min-height:100vh; font-family:Georgia,"Times New Roman",serif; color:var(--ink);
+  background:
+    radial-gradient(circle at 50% 15%, rgba(63,86,139,.18), transparent 32%),
+    radial-gradient(circle at 75% 55%, rgba(56,78,124,.09), transparent 30%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 55%,#070b13);
+  overflow-x:hidden;
+}
+body:before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,255,255,.42) 0 1px, transparent 1.5px);
+  background-size:83px 83px,127px 127px; background-position:11px 17px,49px 73px; opacity:.23;
+}
+button,a{font:inherit} a{color:inherit}
+.hero{min-height:100vh;display:grid;place-items:center;padding:60px 22px 36px;position:relative}
+.hero-inner{width:min(1080px,100%);text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+h1{margin:0;font-size:clamp(42px,8vw,90px);line-height:.95;font-weight:400;letter-spacing:-.03em}
+.subtitle{width:min(720px,92%);margin:22px auto 0;color:var(--muted);font-size:clamp(17px,2vw,22px);line-height:1.55}
+.scroll-note{margin-top:35px;color:#7f8ca2;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.constellation-section{width:min(1120px,calc(100% - 28px));margin:0 auto 90px;position:relative}
+.sky-card{
+  position:relative;min-height:720px;border:1px solid rgba(218,227,255,.15);border-radius:32px;overflow:hidden;
+  background:radial-gradient(circle at 52% 43%, rgba(72,96,147,.15), transparent 34%),
+             linear-gradient(180deg,rgba(17,27,49,.74),rgba(5,10,20,.9));
+  box-shadow:var(--shadow), inset 0 0 100px rgba(255,255,255,.015)
+}
+.sky-card:before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.4px);
+  background-size:69px 69px;background-position:19px 31px;opacity:.22
+}
+.constellation{position:absolute;inset:5% 5% 7%}
+.constellation svg{width:100%;height:100%;overflow:visible}
+.const-line{stroke:var(--line);stroke-width:1.3;fill:none;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 4.2s ease forwards .7s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.star-node{position:absolute;transform:translate(-50%,-50%);z-index:4}
+.star-button{border:0;background:none;color:inherit;padding:0;cursor:pointer;position:relative;width:54px;height:54px;display:grid;place-items:center}
+.star-core{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.96),0 0 20px rgba(162,195,255,.82),0 0 35px rgba(113,155,230,.38);transition:.25s ease}
+.star-node.major .star-core{width:13px;height:13px;box-shadow:0 0 9px #fff,0 0 24px rgba(240,216,161,.9),0 0 45px rgba(226,188,103,.4);background:#fff7dc}
+.star-button:before,.star-button:after{content:"";position:absolute;width:32px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);opacity:.45;transition:.25s ease}
+.star-button:after{transform:rotate(90deg)}
+.star-button:hover .star-core,.star-button:focus-visible .star-core{transform:scale(1.6)}
+.star-button:hover:before,.star-button:hover:after{opacity:.9}
+.star-label{position:absolute;top:44px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#cfd8e9;font:11px Arial,sans-serif;letter-spacing:.08em;opacity:.62;transition:.25s ease}
+.star-node:hover .star-label{opacity:1;color:#fff}
+.star-tooltip{pointer-events:none;position:absolute;left:50%;bottom:54px;transform:translate(-50%,7px);min-width:150px;max-width:220px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(5,10,20,.94);color:#e9effa;font:12px Arial,sans-serif;line-height:1.4;opacity:0;transition:.2s ease;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.star-node:hover .star-tooltip{opacity:1;transform:translate(-50%,0)}
+.legend{position:absolute;left:28px;bottom:24px;max-width:400px;color:#7f8ba1;font:12px Arial,sans-serif;line-height:1.55;z-index:2}
+.secret-note{position:absolute;right:26px;bottom:24px;color:#77859c;font:italic 13px Georgia,serif;z-index:2}
+.story{width:min(820px,calc(100% - 36px));margin:0 auto 110px;text-align:center}
+.story h2{font-size:clamp(30px,5vw,54px);font-weight:400;margin:0 0 22px}
+.story p{color:#aeb9cc;font-size:18px;line-height:1.8;margin:0 auto;max-width:700px}
+.two-stars{margin:46px auto 10px;display:flex;justify-content:center;align-items:center;gap:90px}
+.personal-star{text-align:center}
+.personal-star .dot{width:12px;height:12px;border-radius:50%;background:#fff4cc;margin:0 auto 14px;box-shadow:0 0 12px white,0 0 35px rgba(222,190,116,.7)}
+.personal-star span{font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8f9bb0}
+.final-line{margin-top:50px!important;color:#d8dfec!important;font-style:italic}
+footer{padding:0 20px 48px;text-align:center;font:11px Arial,sans-serif;color:#57647a;letter-spacing:.12em}
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:18px;background:rgba(0,0,0,.66);backdrop-filter:blur(8px);z-index:20}
+.modal.open{display:grid}
+.modal-card{width:min(620px,100%);max-height:82vh;overflow:auto;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:var(--panel2);padding:30px;box-shadow:var(--shadow)}
+.modal-kicker{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.modal h3{font-size:34px;font-weight:400;margin:10px 0 18px}
+.modal p{color:#b5c0d2;line-height:1.75;white-space:pre-line}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.btn{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.06);color:#edf2fb;cursor:pointer;text-decoration:none;font:12px Arial,sans-serif}
+.btn.primary{color:#0b1020;background:#ece4cf;border-color:#ece4cf}
+.hidden{display:none!important}
+@media(max-width:700px){
+  .hero{padding-top:40px}.sky-card{min-height:640px}.legend{left:18px;right:18px;bottom:18px;max-width:none}
+  .secret-note{display:none}.two-stars{gap:55px}.star-label{font-size:9px}
+}
+
+.stars-only{
+  margin:0 auto 90px;
+  min-height:150px;
+  display:grid;
+  place-items:center;
+}
+.stars-only .two-stars{
+  margin:0;
+}
+.stars-only .personal-star{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+}
+.stars-only .personal-star .dot{
+  margin:0;
+}
+.star-node.decorative{
+  pointer-events:none;
+}
+.star-node.decorative .star-button{
+  cursor:default;
+}
+
+
+.stars-only .personal-star span{
+  display:block;
+  margin-top:14px;
+  font:12px Arial,sans-serif;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#9aa7bb;
+  white-space:nowrap;
+}
+
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Virgo · nuestro pequeño mapa del cielo</div>
+    <h1>Bajo el mismo cielo</h1>
+    <p class="subtitle">Hay personas que no solo aparecen en nuestra vida, terminan llevándonos al camino de vuelta a casa.</p>
+    <div class="scroll-note">Descubre nuestra constelación uwu ↓</div>
+  </div>
+</section>
+
+<section class="constellation-section">
+  <div class="sky-card">
+    <div class="constellation" id="constellation">
+      <svg viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Virgo: silueta inspirada en la referencia aportada -->
+        <polyline class="const-line" points="410,185 545,280 690,315 785,245 845,70"/>
+        <polyline class="const-line" points="545,280 455,430 640,555"/>
+        <polyline class="const-line" points="690,315 640,555"/>
+        <polyline class="const-line" points="455,430 315,475 135,595"/>
+        <polyline class="const-line" points="640,555 455,650 385,600 250,675"/>
+      </svg>
+
+      <!-- Spica -->
+      <div class="star-node major" style="left:64%;top:85.4%" data-key="spotify">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Centro inferior -->
+      <div class="star-node" style="left:45.5%;top:66.2%" data-key="drive">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Articulación central -->
+      <div class="star-node" style="left:54.5%;top:43.1%" data-key="letter">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Estrella superior izquierda -->
+      <div class="star-node decorative" style="left:41%;top:28.5%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Articulación superior derecha -->
+      <div class="star-node" style="left:69%;top:48.5%" data-key="memories">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Brazo derecho -->
+      <div class="star-node decorative" style="left:78.5%;top:37.7%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Extremo superior -->
+      <div class="star-node decorative" style="left:84.5%;top:10.8%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Rama izquierda -->
+      <div class="star-node decorative" style="left:31.5%;top:73.1%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Extremo izquierdo -->
+      <div class="star-node decorative" style="left:13.5%;top:91.5%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+
+      <!-- Dos estrellas decorativas de la rama inferior para completar la forma -->
+      <div class="star-node decorative" style="left:45.5%;top:96.5%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+      <div class="star-node decorative" style="left:38.5%;top:89.2%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+      <div class="star-node decorative" style="left:25%;top:99%">
+        <span class="star-button" aria-hidden="true"><span class="star-core"></span></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="story stars-only">
+  <div class="two-stars" aria-label="Dos estrellas">
+    <div class="personal-star">
+      <div class="dot"></div>
+      <span id="nameA">Tú</span>
+    </div>
+    <div class="personal-star">
+      <div class="dot"></div>
+      <span id="nameB">Ella</span>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-kicker" id="modalKicker">Una estrella</div>
+    <h3 id="modalTitle">Título</h3>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button class="btn" id="closeModal">Cerrar</button>
+      <a class="btn primary hidden" id="modalLink" href="#" target="_blank" rel="noopener">Abrir</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/*
+=========================================================
+EDITA SOLO ESTA ZONA
+=========================================================
+type: "link" abre una web.
+type: "text" abre una ventana dentro de esta página.
+=========================================================
+*/
+const CONFIG = {
+  nombres: {
+    tu: "Elena",
+    ella: "Noelia"
+  },
+
+  estrellas: {
+    spotify: {
+      type: "link",
+      titulo: "Nuestra setlist de vida",
+      texto: "Recopilatorio de tremendas canciones que han estado en nuestras vidas y nos han unido de alguna forma.",
+      url: "https://open.spotify.com/playlist/6HeiA7dps9JCVuGCbDUC59"
+    },
+
+    drive: {
+      type: "link",
+      titulo: "Nuestro museo de fotos",
+      texto: "Puf... jajajajaja ayh.. cosas que vas a disfrutar muchísimo.",
+      url: "https://drive.google.com/drive/folders/1oZdHoS9vXqElvJtTce6jIulRPNtTfs_g?usp=sharing"
+    },
+
+    letter: {
+      type: "link",
+      titulo: "Hondon city", 
+      texto: "Vamos a jugar un juego.",
+      url: "https://hondon-city.github.io/hondoncity_play/"
+    },
+
+    memories: {
+      type: "link",
+      titulo: "Cositas",
+      texto: "",
+      url: "https://drive.google.com/drive/folders/14oggg8PqOFHf4_GWD73a-shG9Mh1-yua"
+    }
+  }
+};
+/* Fin de la zona fácil de editar */
+
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalText = document.getElementById("modalText");
+const modalLink = document.getElementById("modalLink");
+const modalKicker = document.getElementById("modalKicker");
+const closeModal = document.getElementById("closeModal");
+
+document.getElementById("nameA").textContent = CONFIG.nombres.tu;
+document.getElementById("nameB").textContent = CONFIG.nombres.ella;
+
+
+function openItem(key){
+  const item = CONFIG.estrellas[key];
+  if(!item) return;
+  modalKicker.textContent = "Virgo · una estrella";
+  modalTitle.textContent = item.titulo || "";
+  modalText.textContent = item.texto || "";
+  if(item.type === "link" && item.url){
+    modalLink.href = item.url;
+    modalLink.classList.remove("hidden");
+  }else{
+    modalLink.classList.add("hidden");
+  }
+  modal.classList.add("open");
+}
+document.querySelectorAll(".star-node").forEach(node=>{
+  node.querySelector(".star-button").addEventListener("click",()=>openItem(node.dataset.key));
+});
+function close(){ modal.classList.remove("open"); }
+closeModal.addEventListener("click",close);
+modal.addEventListener("click",e=>{ if(e.target === modal) close(); });
+document.addEventListener("keydown",e=>{ if(e.key === "Escape") close(); });
+</script>
+</body>
+</html>
